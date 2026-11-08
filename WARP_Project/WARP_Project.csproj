@@ -11,8 +11,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Properties\Middleware\" />
-      <Folder Include="Properties\Serivce\" />
+      <Folder Include="Middleware\" />
+      <Folder Include="Serivce\" />
     </ItemGroup>
 
 </Project>
