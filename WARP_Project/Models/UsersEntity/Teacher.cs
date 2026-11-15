@@ -5,5 +5,5 @@ namespace WARP_Project.Properties.Models;
 [Table("Teacher")]
 public class Teacher : BaseUserEntity
 {
-     public string Subject { get; set; } = "NaN ";
+     public string SubjectName{ get; set; } = "NaN ";
 }
