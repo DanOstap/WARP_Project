@@ -41,12 +41,12 @@ public class TeacherService : ITeacher
         }
     }
     
-    public async Task<Teacher> CreateNew(LoginRegistEntity model)
+    public async Task<Teacher> CreateNew(Create_User_Teacher model)
     {
         Teacher target = new Teacher
         {
-            Email = model.Email,
-            Password = model.Password
+            Teacher_Email = model.Teacher_Email,
+            Teacher_Password = model.Teacher_Password
         };
         _context.Teachers.Add(target);
         await _context.SaveChangesAsync();
@@ -59,7 +59,7 @@ public class TeacherService : ITeacher
         {
 
             if(_context.Teachers == null) _err.MessageNull();
-            var target = await _context.Teachers.Where(model => model.Name == name || model.SubjectName == name).ToListAsync();
+            var target = await _context.Teachers.Where(model => model.Teacher_Name == name || model.Teacher_SubName == name).ToListAsync();
             if(target == null) return null;
             return target;
         }

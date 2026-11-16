@@ -3,10 +3,10 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using WARP_Project.ErrorMessage;
 using WARP_Project.Properties.Models;
-
+using Microsoft.AspNetCore.Mvc;
 namespace WARP_Project.Controllers;
 
-[Microsoft.AspNetCore.Components.Route("/Teachers")]
+[Route("/Teachers")]
 [AllowAnonymous]
 [ApiController]
 public class TeacherController : ControllerBase
@@ -33,7 +33,7 @@ public class TeacherController : ControllerBase
         }
     }
 
-    [HttpGet("/{id}")]
+    [HttpGet("{id :int}")]
     public async Task<ActionResult<Teacher>> GetTeacherById(int id)
     {
         var user = await _teacherService.GetById(id);
@@ -42,7 +42,7 @@ public class TeacherController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<Teacher>> PostNewTeacher([FromBody] Teacher model)
+    public async Task<ActionResult<Teacher>> PostNewTeacher([FromBody] Create_User_Teacher model)
     {
         try
         {
@@ -55,18 +55,18 @@ public class TeacherController : ControllerBase
         }
     }
 
-    [HttpGet("{target}")]
-    public async Task<ActionResult<IEnumerable<Teacher>>> GetUSerByNameOrSubName(string target)
+    [HttpGet("{target : string}")]
+    public async Task<ActionResult<IEnumerable<Teacher>>> GetUserByNameOrSubName(string target)
     {
         var users = await _teacherService.GetByNameSubName(target);
         return Ok(users);
     }
 
-    [HttpDelete("/{id}")]
+    [HttpDelete("{id : int }")]
 
-    public async Task<ActionResult<Teacher>> DelteUser(int id)
+    public async Task<ActionResult<Teacher>> DeleteUser(int id)
     {
-        var user = _teacherService.Delete(id);
+        var user = await _teacherService.Delete(id);
         if (user == null) BadRequest(new { message = "Error, delete no confirm" });
         return Ok(user);
     }
