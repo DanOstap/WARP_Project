@@ -1,49 +1,49 @@
 using Microsoft.AspNetCore.Mvc;
-using WARP_Project.ErrorMessage;
-using WARP_Project.Properties.Models;
+using WARP_Project.DTO.Interfaces;
+using WARP_Project.DTO.UsersEntity;
 
 namespace WARP_Project.Controllers;
 
 [Route("/Students")]
+[ApiController]
 public class StudentController : ControllerBase
 {
-    private readonly StudentService _studentService;
+    private readonly IStudent _studentService;
 
-    public StudentController(StudentService studentService)
+    public StudentController(IStudent studentService)
     {
         _studentService = studentService;
     }
-    
+
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Student>>> GetAllStudents()
+    public async Task<ActionResult<IEnumerable<StudentResponse>>> GetAllStudents()
     {
         try
         {
-
-            var  response_list =await  _studentService.GetAll();
-            return Ok(response_list);
+            var students = await _studentService.GetAll();
+            return Ok(students.Select(StudentResponse.FromEntity));
         }
         catch (Exception e)
         {
-            return BadRequest(new {error = e.Message});
+            return BadRequest(new { error = e.Message });
         }
     }
 
-    [HttpGet("{id :int}")]
-    public async Task<ActionResult<Student>> GetStudentById(int id)
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<StudentResponse>> GetStudentById(int id)
     {
-        var user = await _studentService.GetById(id);
-        if (user == null) return NotFound(new { message = "Can't found the user" });
-        return Ok(user);
+        var student = await _studentService.GetById(id);
+        if (student == null) return NotFound(new { message = "Can't find the user" });
+        return Ok(StudentResponse.FromEntity(student));
     }
 
     [HttpPost]
-    public async Task<ActionResult<Student>> PostNewStudent([FromBody] Create_User_Student model)
+    public async Task<ActionResult<StudentResponse>> PostNewStudent([FromBody] Create_User_Student model)
     {
         try
         {
-            var user = await _studentService.CreateNew(model);
-            return Ok(user);
+            var student = await _studentService.CreateNew(model);
+            return Ok(StudentResponse.FromEntity(student));
         }
         catch (Exception e)
         {
@@ -51,19 +51,18 @@ public class StudentController : ControllerBase
         }
     }
 
-    [HttpGet("{target : string}")]
-    public async Task<ActionResult<IEnumerable<Student>>> GetUserByNameOrSubName(string target)
+    [HttpGet("search/{target}")]
+    public async Task<ActionResult<IEnumerable<StudentResponse>>> GetStudentsByNameOrSurname(string target)
     {
-        var users = await _studentService.GetByNameSubName(target);
-        return Ok(users);
+        var students = await _studentService.GetByNameOrSurname(target);
+        return Ok(students.Select(StudentResponse.FromEntity));
     }
 
-    [HttpDelete("{id : int }")]
-
-    public async Task<ActionResult<Student>> DeleteUser(int id)
+    [HttpDelete("{id:int}")]
+    public async Task<ActionResult<StudentResponse>> DeleteStudent(int id)
     {
-        var user = await _studentService.Delete(id);
-        if (user == null) BadRequest(new { message = "Error, delete no confirm" });
-        return Ok(user);
+        var student = await _studentService.Delete(id);
+        if (student == null) return NotFound(new { message = "Error, delete not confirmed" });
+        return Ok(StudentResponse.FromEntity(student));
     }
 }

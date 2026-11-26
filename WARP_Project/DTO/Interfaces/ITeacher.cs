@@ -1,12 +1,14 @@
-namespace WARP_Project.Properties.Models.Interfaces;
+using WARP_Project.DTO.UsersEntity;
+
+namespace WARP_Project.DTO.Interfaces;
 
 public interface ITeacher
 {
-    public Task<List<Teacher>> GetAll();
-    public Task<Teacher> GetById(int id);
-    public Task<Teacher> CreateNew(Create_User_Teacher model);
-    public Task<List<Teacher>> GetByNameSubName(string name);
-    public Task<Teacher> Delete(int id);
-    public Task<Student> RemoveStudent(int id_student);
-    public Task<Teacher> UpdateData(int id, Teacher model);
+    Task<List<Teacher>> GetAll();
+    Task<Teacher?> GetById(int id);
+    Task<Teacher> CreateNew(Create_User_Teacher model);
+    Task<List<Teacher>> GetByNameOrSurname(string name);
+    Task<Teacher?> Delete(int id);
+    Task<Student?> RemoveStudent(int studentId);
+    Task<Teacher?> UpdateData(int id, Teacher model);
 }

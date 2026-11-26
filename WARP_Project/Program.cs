@@ -1,7 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using WARP_Project.ErrorMessage;
-using WARP_Project.Properties.Models.Interfaces;
-using WARP_Project.Serivce.Context;
+using WARP_Project.DTO.Interfaces;
+using WARP_Project.Services.Context;
+using WARP_Project.Services.Notes;
+using WARP_Project.Services.UsersService;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,7 @@ builder.Services.AddControllers();
 
 builder.Services.AddScoped<ITeacher, TeacherService>();
 builder.Services.AddScoped<IStudent, StudentService>();
+builder.Services.AddScoped<INote, NoteService>();
 
 var app = builder.Build();
 app.MapControllers();
