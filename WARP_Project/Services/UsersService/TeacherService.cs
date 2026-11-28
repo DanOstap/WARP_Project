@@ -11,8 +11,7 @@ public class TeacherService : ITeacher
 {
     private readonly DataBaseMessage _err = new();
     private readonly DataBaseContext _context;
-    private readonly PasswordHasher<Teacher> _passwordHasher = new();
-
+    private readonly PasswordService _passwordService;
     public TeacherService(DataBaseContext context)
     {
         _context = context;
@@ -44,9 +43,11 @@ public class TeacherService : ITeacher
 
         var teacher = new Teacher
         {
-            Teacher_Email = model.Teacher_Email
+            Teacher_Email = model.Teacher_Email,
+            Teacher_Subname = model.Teacher_SubName,
+            Teacher_Name = model.Teacher_Name
         };
-        teacher.Teacher_Password = _passwordHasher.HashPassword(teacher, model.Teacher_Password);
+        teacher.Teacher_Password = await _passwordService.GenerateNewPassword();
 
         _context.Teachers.Add(teacher);
         await _context.SaveChangesAsync();
@@ -58,7 +59,7 @@ public class TeacherService : ITeacher
         try
         {
             return await _context.Teachers
-                .Where(teacher => teacher.Teacher_Name == name || teacher.Teacher_Surname == name)
+                .Where(teacher => teacher.Teacher_Name == name || teacher.Teacher_Subname == name)
                 .ToListAsync();
         }
         catch (Exception e)
@@ -108,12 +109,12 @@ public class TeacherService : ITeacher
         }
 
         existing.Teacher_Name = model.Teacher_Name;
-        existing.Teacher_Surname = model.Teacher_Surname;
+        existing.Teacher_Subname = model.Teacher_Subname;
         existing.Teacher_Subject_Name = model.Teacher_Subject_Name;
         existing.Teacher_Email = model.Teacher_Email;
         if (!string.IsNullOrWhiteSpace(model.Teacher_Password))
         {
-            existing.Teacher_Password = _passwordHasher.HashPassword(existing, model.Teacher_Password);
+            existing.Teacher_Password = await _passwordService.GenerateNewPassword();
         }
 
         await _context.SaveChangesAsync();

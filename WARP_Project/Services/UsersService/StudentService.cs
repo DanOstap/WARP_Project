@@ -11,7 +11,7 @@ public class StudentService : IStudent
 {
     private readonly DataBaseMessage _err = new();
     private readonly DataBaseContext _context;
-    private readonly PasswordHasher<Student> _passwordHasher = new();
+    private readonly PasswordService _passwordService;
 
     public StudentService(DataBaseContext context)
     {
@@ -44,9 +44,9 @@ public class StudentService : IStudent
 
         var student = new Student
         {
-            Student_Email = model.Student_Email
+            Student_Email = model.Student_Email,
+            Student_Password = await _passwordService.GenerateNewPassword()
         };
-        student.Student_Password = _passwordHasher.HashPassword(student, model.Student_Password);
 
         _context.Students.Add(student);
         await _context.SaveChangesAsync();
@@ -99,7 +99,8 @@ public class StudentService : IStudent
         existing.Student_Email = model.Student_Email;
         if (!string.IsNullOrWhiteSpace(model.Student_Password))
         {
-            existing.Student_Password = _passwordHasher.HashPassword(existing, model.Student_Password);
+            existing.Student_Password = await _passwordService.GenerateNewPassword();
+
         }
 
         await _context.SaveChangesAsync();

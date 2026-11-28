@@ -12,7 +12,7 @@ public class Teacher
 
     public string Teacher_Name { get; set; } = string.Empty;
 
-    public string Teacher_Surname { get; set; } = string.Empty;
+    public string Teacher_Subname { get; set; } = string.Empty;
 
     public string Teacher_Subject_Name { get; set; } = string.Empty;
 
