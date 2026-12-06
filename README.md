@@ -1,5 +1,7 @@
 # WARP_Project
 
+> Note: The frontend applications (`edu-platform-frontend` and `Faculty_AdminPanel`) were written with AI.
+
 ## Proxy & Ports
 
 - Backend URL (`http` profile): `http://localhost:5057`
