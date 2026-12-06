@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using WARP_Project.DTO.Interfaces;
 using WARP_Project.DTO.UsersEntity;
@@ -12,9 +11,11 @@ public class TeacherService : ITeacher
     private readonly DataBaseMessage _err = new();
     private readonly DataBaseContext _context;
     private readonly PasswordService _passwordService;
-    public TeacherService(DataBaseContext context)
+
+    public TeacherService(DataBaseContext context, PasswordService passwordService)
     {
         _context = context;
+        _passwordService = passwordService;
     }
 
     public async Task<List<Teacher>> GetAll()
@@ -58,6 +59,7 @@ public class TeacherService : ITeacher
     {
         try
         {
+            var pattern = $"%{name.Trim()}%";
             return await _context.Teachers
                 .Where(teacher => teacher.Teacher_Name == name || teacher.Teacher_Subname == name)
                 .ToListAsync();

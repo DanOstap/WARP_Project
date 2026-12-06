@@ -60,6 +60,31 @@ public class TeacherController : ControllerBase
         return Ok(teachers.Select(TeacherResponse.FromEntity));
     }
 
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<TeacherResponse>> UpdateTeacher(int id, [FromBody] UpdateTeacherRequest request)
+    {
+        try
+        {
+            var model = new Teacher
+            {
+                Teacher_Id = id,
+                Teacher_Name = request.Teacher_Name,
+                Teacher_Subname = request.Teacher_Surname,
+                Teacher_Subject_Name = request.Teacher_Subject_Name,
+                Teacher_Email = request.Teacher_Email,
+                Teacher_Password = request.Teacher_Password ?? string.Empty
+            };
+
+            var updated = await _teacherService.UpdateData(id, model);
+            if (updated == null) return NotFound(new { message = "Can't find the user" });
+            return Ok(TeacherResponse.FromEntity(updated));
+        }
+        catch (Exception e)
+        {
+            return BadRequest(new { message = e.Message });
+        }
+    }
+
     [HttpDelete("{id:int}")]
     public async Task<ActionResult<TeacherResponse>> DeleteTeacher(int id)
     {
@@ -67,4 +92,13 @@ public class TeacherController : ControllerBase
         if (teacher == null) return NotFound(new { message = "Error, delete not confirmed" });
         return Ok(TeacherResponse.FromEntity(teacher));
     }
+}
+
+public class UpdateTeacherRequest
+{
+    public string Teacher_Name { get; set; } = string.Empty;
+    public string Teacher_Surname { get; set; } = string.Empty;
+    public string Teacher_Subject_Name { get; set; } = string.Empty;
+    public string Teacher_Email { get; set; } = string.Empty;
+    public string? Teacher_Password { get; set; }
 }

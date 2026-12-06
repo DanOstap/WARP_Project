@@ -2,7 +2,7 @@ namespace WARP_Project.Services.UsersService;
 
 public class PasswordService
 {
-   public char[,] allSymbols = new char[4, 29]
+    public char[,] allSymbols = new char[4, 29]
     {
         { 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', 'A', 'B', 'C' },
 
@@ -21,7 +21,7 @@ public class PasswordService
         for (int i = 0; i < password_lenght; i++)
         {
 
-            password[i] = allSymbols[rnd_lenght.Next(0, 3), rnd_lenght.Next(0, 28)];
+            password[i] = allSymbols[rnd_lenght.Next(0, 4), rnd_lenght.Next(0, 29)];
         }
 
         return new string(password);

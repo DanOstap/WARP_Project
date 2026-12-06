@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using WARP_Project.DTO.Subjects;
 using WARP_Project.DTO.Subjects.Notes;
 using WARP_Project.DTO.UsersEntity;
+using CommentEntity = WARP_Project.DTO.Subjects.Notes.Comments.Comments;
 
 namespace WARP_Project.Services.Context;
 
@@ -11,6 +12,7 @@ public class DataBaseContext : DbContext
     public DbSet<Student> Students => Set<Student>();
     public DbSet<Note> Notes => Set<Note>();
     public DbSet<Subject> Subjects => Set<Subject>();
+    public DbSet<CommentEntity> Comments => Set<CommentEntity>();
 
     public DataBaseContext(DbContextOptions<DataBaseContext> options) : base(options) { }
 
@@ -39,6 +41,17 @@ public class DataBaseContext : DbContext
             entity.HasOne<Teacher>()
                 .WithMany()
                 .HasForeignKey(s => s.Teacher_Id);
+        });
+
+        modelBuilder.Entity<CommentEntity>(entity =>
+        {
+            entity.HasKey(c => c.Comments_Id);
+            entity.HasOne(c => c.Teacher)
+                .WithMany()
+                .HasForeignKey(c => c.Teacher_Id);
+            entity.HasOne(c => c.Student)
+                .WithMany()
+                .HasForeignKey(c => c.Student_Id);
         });
     }
 }
