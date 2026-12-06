@@ -1,9 +1,41 @@
-bin/
-obj/
-/packages/
-riderModule.iml
-/_ReSharper.Caches/
+# .NET / Build outputs
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.dll
+*.exe
+*.pdb
+*.cache
+packages/
+TestResults/
+*.trx
+*.coverage
+
+# JetBrains Rider / Visual Studio / VS Code
 .idea/
-.DS_Store
-.env
+.vs/
+.vscode/
+*.sln.iml
+riderModule.iml
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+*.suo
 *.user
+*.userosscache
+*.sln.docstates
+
+# Environment & local secrets
+.env
+.env.*
+secrets.json
+
+# Generated reports & runtime artifacts
+**/ReportsDirectory/
+**/Raports/
+*.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
